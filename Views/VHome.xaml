@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ARodriguezS3Tarea.Views.VHome"
+             Title="VHome">
+    
+    <ScrollView>
+        <VerticalStackLayout
+        Padding="20"
+        Spacing="15">
+            <Label 
+         Text="SISTEMA DE CALIFICACIONES UISRAEL"
+         FontAttributes="Bold"
+         VerticalOptions="Center" 
+         HorizontalOptions="Center"
+         TextColor="DarkOrange"
+         FontSize="20"/>
+
+            <!-- Picker de estudiantes -->
+            <Picker x:Name="pickerParcial1"
+             Title="Seleccione un estudiante"
+             FontSize="16"
+             TextColor="Black">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Andrian Rodriguez</x:String>
+                        <x:String>Lisbeth Marin</x:String>
+                        <x:String>Marcos Jimenez</x:String>
+                        <x:String>Sonia Palacios</x:String>
+                        <x:String>Enrique Barona</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <!-- Frame PARCIAL 1 -->
+
+            <Frame BorderColor="Gray" CornerRadius="12" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label 
+                    Text="Parcial 1"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="DarkBlue" />
+
+                    <!-- Grid de notas -->
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+
+                        <!-- Fila 1 -->
+                        <Label Text="Ingrese nota de seguimiento:" 
+                           Grid.Row="0" Grid.Column="0"
+                           VerticalOptions="Center" />
+                        <Entry x:Name="entrySeguimiento1"
+                           Placeholder="0 - 10"
+                           Keyboard="Numeric"
+                           Grid.Row="0" Grid.Column="1" 
+                            TextChanged="entrySeguimiento1_TextChanged"/>
+
+                        <!-- Fila 2 -->
+                        <Label Text="Ingrese nota de examen:"
+                           Grid.Row="1" Grid.Column="0"
+                           VerticalOptions="Center" />
+                        <Entry x:Name="entryExamen1"
+                           Placeholder="0 - 10"
+                           Keyboard="Numeric"
+                           Grid.Row="1" Grid.Column="1" 
+                           TextChanged="entrySeguimiento1_TextChanged"/>
+
+                        <!-- Fila 3 -->
+                        <Label Grid.Row="2" Grid.Column="0"
+                           Text="Nota Parcial 1:" 
+                           VerticalOptions="Center" />
+                        <Entry x:Name="entryNotaFinal"
+                           Grid.Row="2" Grid.Column="1"
+                           IsReadOnly="True"
+                           Placeholder="Resultado" />
+
+                    </Grid>
+
+                    <!-- Botón para calcular Nota Parcial 1 -->
+                    <Button Text="Calcular Nota Parcial 1"
+                        Clicked="Button_Clicked"
+                        BackgroundColor="#007ACC"
+                        TextColor="White"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Frame PARCIAL 2 -->
+
+            <Frame BorderColor="Gray" CornerRadius="12" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label 
+                    Text="Parcial 2"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="DarkBlue" />
+
+                    <!-- Grid de notas -->
+                    <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="10"
+                      RowSpacing="10">
+
+                        <!-- Fila 1 -->
+                        <Label Grid.Row="0" Grid.Column="0"
+                             Text="Ingrese nota de seguimiento:" />
+                        <Entry x:Name="entrySeguimiento2"
+                           Grid.Row="0" Grid.Column="1"
+                           Keyboard="Numeric"
+                           Placeholder="0 - 10"
+                           TextChanged="entrySeguimiento1_TextChanged"/>
+
+                        <!-- Fila 2 -->
+                        <Label Grid.Row="1" Grid.Column="0"
+                            Text="Ingrese nota de examen:" />
+                        <Entry x:Name="entryExamen2"
+                           Grid.Row="1" Grid.Column="1"
+                           Keyboard="Numeric"
+                           Placeholder="0 - 10"
+                           TextChanged="entrySeguimiento1_TextChanged"/>
+
+                        <!-- Fila 3 -->
+                        <Label Grid.Row="2" Grid.Column="0"
+                            Text="Nota Parcial 2:" />
+                        <Entry x:Name="entryNotaFinal2"
+                           Grid.Row="2" Grid.Column="1"
+                           IsReadOnly="True"
+                           Placeholder="Resultado" />
+                    </Grid>
+
+                    <!-- Botón para calcular Nota Parcial 2 -->
+                    <Button Text="Calcular Nota Parcial 2"
+                        Clicked="Button_Clicked_1"
+                        BackgroundColor="#28A745"
+                        TextColor="White"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Promedio Final -->
+            <Label Text="Promedio Final:"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+            <Entry x:Name="entryPromedioFinal"
+               IsReadOnly="True"
+               Placeholder="Promedio de ambos parciales"
+               HorizontalOptions="Center"/>
+
+            <Button Text="Calcular Promedio Final"
+                Clicked="Button_Clicked_2"
+                BackgroundColor="#8B0000"
+                TextColor="White"/>
+
+            <Button Text="Cerrar Sesión"
+                 x:Name="btnCerrarSesion"
+                 Clicked="btnCerrarSesion_Clicked"
+                 BackgroundColor="#555"
+                 TextColor="White"/>    
+
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+</ContentPage>

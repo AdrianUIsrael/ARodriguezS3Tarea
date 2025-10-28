@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ARodriguezS3Tarea.Views.VLogin"
+             Title="VLogin">
+    <VerticalStackLayout
+        Padding="30" Spacing="15" VerticalOptions="Center">
+        <Label Text="SISTEMA DE CALIFICACIONES UISRAEL"
+               FontAttributes="Bold"
+               FontSize="20"
+               TextColor="DarkOrange"
+               HorizontalOptions="Center" />
+
+        <Entry x:Name="entryUser"
+               Placeholder="Usuario"
+               Keyboard="Default"
+               FontSize="16"/>
+
+        <Entry x:Name="entryPass"
+               Placeholder="Contraseña"
+               IsPassword="True"
+               FontSize="16"/>
+
+        <Button Text="Iniciar Sesión"
+                BackgroundColor="#007ACC"
+                TextColor="White"
+                Clicked="btnLogin_Clicked"/>
+        
+    </VerticalStackLayout>
+</ContentPage>
